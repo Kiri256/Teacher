@@ -1,0 +1,35 @@
+<wxs src="../../../wxs/format.wxs" module="fmt" />
+<view class="page" wx:if="{{lesson}}">
+  <view class="hero">
+    <view class="eyebrow">{{fmt.statusText(lesson.status)}}</view>
+    <view class="h1">{{lesson.studentName}}</view>
+    <view class="sub">{{lesson.subject || '课'}} · {{fmt.mdhm(lesson.startAt)}} · 扣 {{lesson.consumeCount || 1}} 次</view>
+  </view>
+
+  <view class="card" wx:if="{{lesson.status === 'makeup_pending'}}">
+    <view class="card-title">安排补课时间</view>
+    <picker mode="date" value="{{ymd}}" bindchange="onYmd">
+      <view class="input" style="margin-bottom: 16rpx;">{{ymd || '选择日期'}}</view>
+    </picker>
+    <picker mode="time" value="{{hm}}" bindchange="onHm">
+      <view class="input">{{hm}}</view>
+    </picker>
+    <button class="btn block" bindtap="saveTime">保存时间</button>
+  </view>
+
+  <view class="card">
+    <view class="label">备注（不占用反馈）</view>
+    <input class="input" value="{{note}}" bindinput="onNote" placeholder="例如：迟到 10 分钟" />
+    <button class="btn plain block" bindtap="saveNote">保存备注</button>
+  </view>
+
+  <block wx:if="{{lesson.status === 'pending' || lesson.status === 'makeup_pending'}}">
+    <button class="btn block" bindtap="checkin">打卡已上</button>
+    <button class="btn warn block" bindtap="leave">标为请假（默认不扣）</button>
+    <button class="btn plain block" bindtap="cancel">取消这节</button>
+  </block>
+  <block wx:if="{{lesson.status === 'done'}}">
+    <button class="btn block" bindtap="writeFb">写课后反馈</button>
+    <button class="btn warn block" bindtap="leave">改成请假并回滚课时</button>
+  </block>
+</view>

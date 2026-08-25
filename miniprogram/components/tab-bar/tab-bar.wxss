@@ -1,0 +1,38 @@
+.bar {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: 24rpx;
+  z-index: 20;
+  background: rgba(255, 253, 248, 0.96);
+  border: 1rpx solid #e4ddd2;
+  border-radius: 28rpx;
+  display: flex;
+  padding: 12rpx 8rpx calc(12rpx + env(safe-area-inset-bottom));
+  box-shadow: 0 12rpx 32rpx rgba(42, 36, 28, 0.08);
+}
+
+.item {
+  flex: 1;
+  text-align: center;
+  color: #8a8176;
+  font-size: 22rpx;
+  padding: 8rpx 0;
+}
+
+.item .dot {
+  width: 10rpx;
+  height: 10rpx;
+  border-radius: 50%;
+  margin: 0 auto 8rpx;
+  background: transparent;
+}
+
+.item.on {
+  color: #2c4f3e;
+  font-weight: 700;
+}
+
+.item.on .dot {
+  background: #3d6b54;
+}

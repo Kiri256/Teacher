@@ -1,0 +1,10 @@
+{
+  "name": "notify-daily",
+  "version": "1.0.0",
+  "description": "daily lesson remind",
+  "main": "index.js",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "wx-server-sdk": "~3.0.1"
+  }
+}

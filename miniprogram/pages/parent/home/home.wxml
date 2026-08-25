@@ -1,0 +1,42 @@
+<wxs src="../../../wxs/format.wxs" module="fmt" />
+<view class="page">
+  <view class="hero">
+    <view class="eyebrow">FAMILY</view>
+    <view class="h1">孩子</view>
+    <view class="sub">只读课表和剩余，不能改课时、不能打卡。</view>
+  </view>
+
+  <view class="card" wx:if="{{!students.length}}">
+    <view class="empty-box">
+      <view class="t">还没绑定孩子</view>
+      <view>向老师要 6 位绑定码。</view>
+      <button class="btn block" bindtap="bind">输入绑定码</button>
+    </view>
+  </view>
+
+  <view class="card" wx:for="{{students}}" wx:key="_id" data-id="{{item._id}}" bindtap="open">
+    <view class="between">
+      <view>
+        <view class="strong" style="font-size: 34rpx;">{{item.name}}</view>
+        <view class="muted">{{item.grade || ''}} {{item.subject || ''}}</view>
+      </view>
+      <view style="text-align:right;">
+        <view class="n-remain {{item.remaining <= 2 ? 'low' : ''}}">{{item.remaining || 0}}</view>
+        <view class="muted">剩余次数</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{lessons.length}}">
+    <view class="card-title">今天的课</view>
+    <view class="list-item" wx:for="{{lessons}}" wx:key="_id">
+      <view class="between">
+        <text>{{fmt.hm(item.startAt)}} {{item.studentName}} {{item.subject}}</text>
+        <text class="chip">{{fmt.statusText(item.status)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="fab" bindtap="bind" wx:if="{{students.length}}">绑定</view>
+</view>
+<tab-bar role="parent" active="home" />

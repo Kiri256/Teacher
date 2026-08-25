@@ -1,0 +1,43 @@
+<wxs src="../../../wxs/format.wxs" module="fmt" />
+<view class="page">
+  <view class="hero between">
+    <view>
+      <view class="eyebrow">WEEK</view>
+      <view class="h1">{{title}}</view>
+    </view>
+    <view>
+      <button class="btn plain" size="mini" bindtap="prev">上周</button>
+      <button class="btn plain" size="mini" bindtap="next">下周</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="between">
+      <view class="muted">从启用中的循环模板生成未来几周。同一天同一模板不重复。</view>
+      <button class="btn" size="mini" bindtap="generate">生成</button>
+    </view>
+  </view>
+
+  <view class="card" wx:for="{{days}}" wx:key="start">
+    <view class="between">
+      <view class="card-title">周{{item.wd}} {{item.md}}</view>
+      <text class="muted">{{item.lessons.length}} 节</text>
+    </view>
+    <view class="empty-box" wx:if="{{!item.lessons.length}}" style="padding: 24rpx 0 0;">
+      <view>这天没有课</view>
+    </view>
+    <view class="list-item" wx:for="{{item.lessons}}" wx:for-item="ls" wx:key="_id" data-id="{{ls._id}}" bindtap="openLesson">
+      <view class="between">
+        <view class="row">
+          <view class="time">{{fmt.hm(ls.startAt)}}</view>
+          <view>
+            <view class="strong">{{ls.studentName}}</view>
+            <view class="muted">{{ls.subject || '课'}} · {{fmt.statusText(ls.status)}} · {{fmt.remainText(ls.studentRemaining)}}</view>
+          </view>
+        </view>
+        <text class="chip {{ls.status === 'leave' ? 'warn' : (ls.status === 'done' ? '' : 'plain')}}">{{fmt.statusText(ls.status)}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+<tab-bar role="teacher" active="week" />

@@ -1,0 +1,9 @@
+{
+  "desc": "课时簿不对外检索",
+  "rules": [
+    {
+      "action": "disallow",
+      "page": "*"
+    }
+  ]
+}

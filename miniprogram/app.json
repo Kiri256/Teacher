@@ -1,0 +1,34 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/role/role",
+    "pages/teacher/today/today",
+    "pages/teacher/week/week",
+    "pages/teacher/students/students",
+    "pages/teacher/student/student",
+    "pages/teacher/package/package",
+    "pages/teacher/template/template",
+    "pages/teacher/lesson/lesson",
+    "pages/teacher/feedback-edit/feedback-edit",
+    "pages/teacher/feedbacks/feedbacks",
+    "pages/teacher/insight/insight",
+    "pages/teacher/mine/mine",
+    "pages/parent/home/home",
+    "pages/parent/child/child",
+    "pages/parent/week/week",
+    "pages/parent/feedback/feedback",
+    "pages/parent/bind/bind",
+    "pages/parent/mine/mine"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F4EFE6",
+    "navigationBarTitleText": "课时簿",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F4EFE6",
+    "backgroundTextStyle": "dark"
+  },
+  "cloud": true,
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

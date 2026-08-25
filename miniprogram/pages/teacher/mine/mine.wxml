@@ -1,0 +1,44 @@
+<view class="page">
+  <view class="hero">
+    <view class="eyebrow">ME</view>
+    <view class="h1">{{nickname || '老师'}}</view>
+    <view class="sub">独立账本，其他老师看不见你的学员。</view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <view class="label">称呼</view>
+      <input class="input" value="{{nickname}}" bindinput="onNick" placeholder="怎么称呼你" />
+    </view>
+    <button class="btn plain block" bindtap="saveNick">保存称呼</button>
+  </view>
+
+  <view class="card">
+    <view class="card-title">订阅消息</view>
+    <view class="muted">课前提醒、剩余不足、新反馈。需点一次同意，并在公众平台过模板审核。</view>
+    <button class="btn block" bindtap="subscribe">打开订阅</button>
+  </view>
+
+  <view class="card" bindtap="openFeedbacks">
+    <view class="between">
+      <view class="card-title">课后反馈记录</view>
+      <text class="muted">查看</text>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">Excel</view>
+    <view class="muted">导出学员 / 课包 / 课次。导入按「学员姓名、年级、科目、家长电话、购买次数、剩余、单价、到期日」。</view>
+    <button class="btn block" bindtap="exportExcel">导出</button>
+    <button class="btn ghost block" bindtap="importExcel">导入</button>
+  </view>
+
+  <view class="card" wx:if="{{canParent}}">
+    <view class="card-title">切换身份</view>
+    <button class="btn plain block" bindtap="toParent">我是家长</button>
+  </view>
+  <view class="card" wx:else>
+    <button class="btn plain block" bindtap="addParent">同时作为家长</button>
+  </view>
+</view>
+<tab-bar role="teacher" active="mine" />

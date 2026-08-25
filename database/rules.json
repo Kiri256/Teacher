@@ -1,0 +1,39 @@
+{
+  "_comment": "在云开发控制台按集合粘贴自定义安全规则。写操作一律 false，改剩余/打卡/绑定/排课/请假/反馈只走云函数。",
+  "users": {
+    "read": "doc.openid == auth.openid",
+    "write": false
+  },
+  "students": {
+    "read": "doc.teacherId == auth.openid || auth.openid in doc.parentOpenIds",
+    "write": false
+  },
+  "packages": {
+    "read": "doc.teacherId == auth.openid",
+    "write": false
+  },
+  "lessons": {
+    "read": "doc.teacherId == auth.openid",
+    "write": false
+  },
+  "schedule_templates": {
+    "read": "doc.teacherId == auth.openid",
+    "write": false
+  },
+  "consume_logs": {
+    "read": "doc.teacherId == auth.openid",
+    "write": false
+  },
+  "bind_codes": {
+    "read": false,
+    "write": false
+  },
+  "feedbacks": {
+    "read": "doc.teacherId == auth.openid",
+    "write": false
+  },
+  "leave_requests": {
+    "read": "doc.teacherId == auth.openid || doc.applicantOpenId == auth.openid",
+    "write": false
+  }
+}

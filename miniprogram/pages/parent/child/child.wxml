@@ -1,0 +1,40 @@
+<wxs src="../../../wxs/format.wxs" module="fmt" />
+<view class="page">
+  <view class="hero">
+    <view class="h1">{{student.name || ''}}</view>
+    <view class="sub">{{student.subject || ''}} · 剩余 {{student.remaining || 0}} 次</view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">近一周课表</view>
+    <view class="empty-box" wx:if="{{!lessons.length}}"><view>这周还没有课</view></view>
+    <view class="list-item" wx:for="{{lessons}}" wx:key="_id">
+      <view class="between">
+        <view>
+          <view class="strong">{{fmt.mdhm(item.startAt)}}</view>
+          <view class="muted">{{item.subject || '课'}} · {{fmt.statusText(item.status)}}</view>
+        </view>
+        <button
+          wx:if="{{item.status === 'pending'}}"
+          class="btn warn"
+          size="mini"
+          data-id="{{item._id}}"
+          bindtap="askLeave"
+        >请假</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">最近反馈</view>
+    <view class="empty-box" wx:if="{{!feedbacks.length}}"><view>老师还没写反馈</view></view>
+    <view class="list-item" wx:for="{{feedbacks}}" wx:key="_id">
+      <view class="muted">{{fmt.mdhm(item.createdAt)}}</view>
+      <view wx:if="{{item.content}}">内容：{{item.content}}</view>
+      <view wx:if="{{item.homework}}">作业：{{item.homework}}</view>
+      <view wx:if="{{item.nextPlan}}">下次：{{item.nextPlan}}</view>
+    </view>
+  </view>
+
+  <button class="btn danger block" bindtap="leaveChild">退出这个孩子</button>
+</view>

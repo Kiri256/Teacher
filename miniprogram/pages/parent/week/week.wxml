@@ -1,0 +1,28 @@
+<wxs src="../../../wxs/format.wxs" module="fmt" />
+<view class="page">
+  <view class="hero between">
+    <view>
+      <view class="eyebrow">WEEK</view>
+      <view class="h1">{{title}}</view>
+    </view>
+    <view>
+      <button class="btn plain" size="mini" bindtap="prev">上周</button>
+      <button class="btn plain" size="mini" bindtap="next">下周</button>
+    </view>
+  </view>
+
+  <view class="card" wx:for="{{days}}" wx:key="start">
+    <view class="card-title">周{{item.wd}} {{item.md}}</view>
+    <view class="muted" wx:if="{{!item.lessons.length}}">没有课</view>
+    <view class="list-item" wx:for="{{item.lessons}}" wx:for-item="ls" wx:key="_id">
+      <view class="between">
+        <view>
+          <view class="strong">{{fmt.hm(ls.startAt)}} {{ls.studentName}}</view>
+          <view class="muted">{{ls.subject || '课'}}</view>
+        </view>
+        <text class="chip">{{fmt.statusText(ls.status)}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+<tab-bar role="parent" active="week" />

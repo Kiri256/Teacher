@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="hero">
+    <view class="h1">写给家长</view>
+    <view class="sub">独立记录，不占用课次备注。保存后尝试推给已订阅的家长。</view>
+  </view>
+  <view class="card">
+    <view class="field">
+      <view class="label">课堂内容</view>
+      <textarea class="textarea" value="{{content}}" bindinput="set" data-k="content" maxlength="800" placeholder="今天讲了什么" />
+    </view>
+    <view class="field">
+      <view class="label">作业</view>
+      <textarea class="textarea" value="{{homework}}" bindinput="set" data-k="homework" maxlength="400" placeholder="回家做什么" />
+    </view>
+    <view class="field">
+      <view class="label">下次</view>
+      <textarea class="textarea" value="{{nextPlan}}" bindinput="set" data-k="nextPlan" maxlength="400" placeholder="下节预告" />
+    </view>
+    <button class="btn block" bindtap="save">发给家长</button>
+  </view>
+</view>

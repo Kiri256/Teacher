@@ -1,0 +1,32 @@
+<view class="page">
+  <view class="card">
+    <view class="field">
+      <view class="label">星期</view>
+      <picker range="{{weeks}}" value="{{weekdayIndex}}" bindchange="onWeek">
+        <view class="input">每周{{weeks[weekdayIndex]}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <view class="label">时间</view>
+      <picker mode="time" value="{{time}}" bindchange="onTime">
+        <view class="input">{{time}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <view class="label">时长（分钟）</view>
+      <input class="input" type="number" value="{{durationMin}}" bindinput="set" data-k="durationMin" />
+    </view>
+    <view class="field">
+      <view class="label">每次扣课</view>
+      <picker range="{{counts}}" value="{{countIndex}}" bindchange="onCount">
+        <view class="input">{{counts[countIndex]}} 次</view>
+      </picker>
+    </view>
+    <view class="between field">
+      <view class="label">启用</view>
+      <switch checked="{{enabled}}" bindchange="onEnable" color="#3d6b54" />
+    </view>
+    <button class="btn block" bindtap="save">保存模板</button>
+    <button class="btn danger block" wx:if="{{id}}" bindtap="remove">删除模板</button>
+  </view>
+</view>

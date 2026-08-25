@@ -1,0 +1,23 @@
+<view class="page">
+  <view class="hero">
+    <view class="h1">新建课时包</view>
+    <view class="sub">剩余默认等于购买次数。按次数计，可以是小数如 10.5。</view>
+  </view>
+  <view class="card">
+    <view class="field">
+      <view class="label">购买次数</view>
+      <input class="input" type="digit" value="{{totalCount}}" bindinput="set" data-k="totalCount" placeholder="如 12" />
+    </view>
+    <view class="field">
+      <view class="label">单价（选填，只作记录）</view>
+      <input class="input" type="digit" value="{{unitPrice}}" bindinput="set" data-k="unitPrice" placeholder="如 200" />
+    </view>
+    <view class="field">
+      <view class="label">到期日（选填）</view>
+      <picker mode="date" value="{{expireAt}}" bindchange="onExpire">
+        <view class="input">{{expireAt || '长期有效'}}</view>
+      </picker>
+    </view>
+    <button class="btn block" bindtap="save">保存课包</button>
+  </view>
+</view>

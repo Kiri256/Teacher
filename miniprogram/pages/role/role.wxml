@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="hero">
+    <view class="eyebrow">课时簿</view>
+    <view class="h1">你是谁？</view>
+    <view class="sub">一个微信号可以同时当老师和家长，之后能切换。</view>
+  </view>
+
+  <view class="card pick" bindtap="choose" data-role="teacher">
+    <view class="pick-k">老师</view>
+    <view class="muted">管自己的学员、排课、打卡、写反馈。老师之间互相看不见。</view>
+  </view>
+  <view class="card pick" bindtap="choose" data-role="parent">
+    <view class="pick-k">家长</view>
+    <view class="muted">用绑定码关联孩子，看课表、剩余和反馈，可以申请请假。</view>
+  </view>
+
+  <view class="field" style="margin-top: 12rpx;">
+    <view class="label">怎么称呼你（选填）</view>
+    <input class="input" placeholder="例如：王老师 / 小明妈妈" value="{{nickname}}" bindinput="onNick" />
+  </view>
+</view>

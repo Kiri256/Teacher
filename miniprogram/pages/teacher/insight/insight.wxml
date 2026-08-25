@@ -1,0 +1,41 @@
+<view class="page">
+  <view class="hero">
+    <view class="eyebrow">INSIGHT</view>
+    <view class="h1">只看你自己的账</view>
+    <view class="sub">家长看不到这份汇总。</view>
+  </view>
+
+  <view class="row" style="gap: 12rpx; margin-bottom: 20rpx;">
+    <view class="stat">
+      <view class="n">{{data.remainingTotal || 0}}</view>
+      <view class="k">剩余次数</view>
+    </view>
+    <view class="stat">
+      <view class="n">{{data.studentCount || 0}}</view>
+      <view class="k">学员</view>
+    </view>
+    <view class="stat">
+      <view class="n">{{data.attendance || 0}}%</view>
+      <view class="k">到课率</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="list-item between"><text>本周已上</text><text class="strong">{{data.weekDone || 0}}</text></view>
+    <view class="list-item between"><text>本周请假</text><text class="strong">{{data.weekLeave || 0}}</text></view>
+    <view class="list-item between"><text>本月已上</text><text class="strong">{{data.monthDone || 0}}</text></view>
+    <view class="list-item between"><text>待补</text><text class="strong">{{data.makeupPending || 0}}</text></view>
+  </view>
+
+  <view class="card">
+    <view class="card-title">预警</view>
+    <view class="muted" wx:if="{{!lows.length && !exps.length}}">没有剩余过低或即将到期的课包。</view>
+    <view class="list-item" wx:for="{{lows}}" wx:key="studentId">
+      <text>{{item.name}} 剩余 {{item.remaining}} 次</text>
+    </view>
+    <view class="list-item" wx:for="{{exps}}" wx:key="packageId">
+      <text>{{item.name}} 课包将到期</text>
+    </view>
+  </view>
+</view>
+<tab-bar role="teacher" active="insight" />

@@ -1,0 +1,45 @@
+var STATUS = {
+  pending: '待上',
+  done: '已上',
+  leave: '请假',
+  cancelled: '取消',
+  makeup_pending: '待补'
+};
+
+function pad(n) {
+  return n < 10 ? '0' + n : '' + n;
+}
+
+function hm(ts) {
+  if (!ts) return '待安排';
+  var d = getDate(ts);
+  return pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+
+function md(ts) {
+  if (!ts) return '';
+  var d = getDate(ts);
+  return (d.getMonth() + 1) + '/' + d.getDate();
+}
+
+function mdhm(ts) {
+  if (!ts) return '待安排';
+  return md(ts) + ' ' + hm(ts);
+}
+
+function statusText(s) {
+  return STATUS[s] || s || '';
+}
+
+function remainText(n) {
+  if (n == null) return '';
+  return '剩 ' + n + ' 次';
+}
+
+module.exports = {
+  hm: hm,
+  md: md,
+  mdhm: mdhm,
+  statusText: statusText,
+  remainText: remainText
+};

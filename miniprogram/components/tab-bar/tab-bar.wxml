@@ -1,0 +1,12 @@
+<view class="bar">
+  <view
+    wx:for="{{items}}"
+    wx:key="key"
+    class="item {{active === item.key ? 'on' : ''}}"
+    data-url="{{item.url}}"
+    bindtap="go"
+  >
+    <view class="dot"></view>
+    <text>{{item.label}}</text>
+  </view>
+</view>

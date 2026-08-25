@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="hero">
+    <view class="eyebrow">ME</view>
+    <view class="h1">{{nickname || '家长'}}</view>
+    <view class="sub">不能改课时、不能打卡、不能导出 Excel。</view>
+  </view>
+  <view class="card">
+    <view class="field">
+      <view class="label">称呼</view>
+      <input class="input" value="{{nickname}}" bindinput="onNick" />
+    </view>
+    <button class="btn plain block" bindtap="saveNick">保存称呼</button>
+  </view>
+  <view class="card">
+    <view class="card-title">订阅提醒</view>
+    <view class="muted">课前、剩余不足、新反馈。没订的仍可在课表里看。</view>
+    <button class="btn block" bindtap="subscribe">打开订阅</button>
+  </view>
+  <view class="card" wx:if="{{canTeacher}}">
+    <button class="btn plain block" bindtap="toTeacher">切换到老师</button>
+  </view>
+  <view class="card" wx:else>
+    <button class="btn plain block" bindtap="addTeacher">同时作为老师</button>
+  </view>
+</view>
+<tab-bar role="parent" active="mine" />

@@ -1,0 +1,109 @@
+<wxs src="../../../wxs/format.wxs" module="fmt" />
+<view class="page">
+  <view class="hero">
+    <view class="eyebrow">TODAY</view>
+    <view class="h1">{{dateLabel}}</view>
+    <view class="sub">先看缓存，下拉可强制刷新。</view>
+  </view>
+
+  <view class="row" style="gap: 12rpx; margin-bottom: 20rpx;">
+    <view class="stat">
+      <view class="n">{{lessons.length}}</view>
+      <view class="k">今日课</view>
+    </view>
+    <view class="stat">
+      <view class="n">{{makeupPending.length}}</view>
+      <view class="k">待补</view>
+    </view>
+    <view class="stat">
+      <view class="n">{{pendingLeaves.length}}</view>
+      <view class="k">待批假</view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{warnings.length}}">
+    <view class="card-title">提醒</view>
+    <view class="list-item" wx:for="{{warnings}}" wx:key="text">
+      <text class="muted">{{item.text}}</text>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{pendingLeaves.length}}">
+    <view class="card-title">家长请假</view>
+    <view class="list-item" wx:for="{{pendingLeaves}}" wx:key="_id">
+      <view class="between">
+        <view>
+          <view class="strong">{{item.studentName || '学员'}}</view>
+          <view class="muted">{{item.reason || '申请请假'}}</view>
+        </view>
+        <view>
+          <button class="btn" size="mini" data-id="{{item._id}}" bindtap="approve">同意</button>
+          <button class="btn plain" size="mini" data-id="{{item._id}}" bindtap="reject">驳回</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="between">
+      <view class="card-title">今日课次</view>
+      <text class="muted" bindtap="openFeedbacks">反馈记录</text>
+    </view>
+    <view class="empty-box" wx:if="{{!lessons.length}}">
+      <view class="t">今天没有课</view>
+      <view>去课表用循环模板生成，或给学生加一节。</view>
+    </view>
+    <view class="list-item" wx:for="{{lessons}}" wx:key="_id" data-id="{{item._id}}" bindtap="openLesson">
+      <view class="between">
+        <view class="row">
+          <view class="time">{{fmt.hm(item.startAt)}}</view>
+          <view>
+            <view class="strong">{{item.studentName}} · {{item.subject || '课'}}</view>
+            <view class="muted">{{fmt.remainText(item.studentRemaining)}} · {{fmt.statusText(item.status)}}</view>
+          </view>
+        </view>
+        <button
+          wx:if="{{item.status === 'pending' || item.status === 'makeup_pending'}}"
+          class="btn"
+          size="mini"
+          data-id="{{item._id}}"
+          catchtap="checkin"
+        >打卡</button>
+        <button
+          wx:elif="{{item.status === 'done'}}"
+          class="btn ghost"
+          size="mini"
+          data-id="{{item._id}}"
+          catchtap="writeFb"
+        >反馈</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{makeupPending.length}}">
+    <view class="card-title">待补课</view>
+    <view class="list-item" wx:for="{{makeupPending}}" wx:key="_id" data-id="{{item._id}}" bindtap="openLesson">
+      <view class="between">
+        <view>
+          <view class="strong">{{item.studentName}}</view>
+          <view class="muted">{{item.note || '待安排时间'}}</view>
+        </view>
+        <text class="chip warn">待补</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{pendingFeedback.length}}">
+    <view class="between">
+      <view class="card-title">待写反馈</view>
+      <text class="muted" bindtap="openFeedbacks">全部</text>
+    </view>
+    <view class="list-item" wx:for="{{pendingFeedback}}" wx:key="_id">
+      <view class="between">
+        <text>{{item.studentName}} {{fmt.hm(item.startAt)}}</text>
+        <button class="btn ghost" size="mini" data-id="{{item._id}}" bindtap="writeFb">去写</button>
+      </view>
+    </view>
+  </view>
+</view>
+<tab-bar role="teacher" active="today" />

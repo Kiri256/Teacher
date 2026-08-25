@@ -1,0 +1,5 @@
+<view class="splash">
+  <view class="mark">课</view>
+  <view class="name">课时簿</view>
+  <view class="tip">{{tip}}</view>
+</view>

@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "ѧԱ",
+  "enablePullDownRefresh": true,
+  "usingComponents": {
+    "tab-bar": "/components/tab-bar/tab-bar"
+  }
+}

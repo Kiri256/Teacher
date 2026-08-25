@@ -1,0 +1,15 @@
+.n-remain {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #2c4f3e;
+  margin-top: 8rpx;
+}
+
+.code {
+  font-size: 64rpx;
+  font-weight: 700;
+  letter-spacing: 12rpx;
+  text-align: center;
+  padding: 24rpx 0 8rpx;
+  color: #2c4f3e;
+}

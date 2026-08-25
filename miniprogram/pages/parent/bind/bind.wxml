@@ -1,0 +1,10 @@
+<view class="page">
+  <view class="hero">
+    <view class="h1">输入绑定码</view>
+    <view class="sub">6 位数字，由老师在学员页生成，约 24 小时有效。</view>
+  </view>
+  <view class="card">
+    <input class="input code-in" type="number" maxlength="6" placeholder="000000" bindinput="onCode" value="{{code}}" />
+    <button class="btn block" bindtap="submit">绑定</button>
+  </view>
+</view>

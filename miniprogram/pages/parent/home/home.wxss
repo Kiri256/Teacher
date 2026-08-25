@@ -1,0 +1,7 @@
+.n-remain {
+  font-size: 44rpx;
+  font-weight: 700;
+  color: #2c4f3e;
+  line-height: 1;
+}
+.n-remain.low { color: #c26b38; }
