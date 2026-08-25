@@ -5,7 +5,7 @@
  * 3. 云函数环境变量 MINIPROGRAM_STATE：内测 trial，预览 developer，上线 formal
  */
 module.exports = {
-  envId: '',
+  envId: 'cloud1-d0gr8ayw97ea42ad7',
   schemaVersion: 1,
   cacheTtlMs: 60 * 1000,
   defaultGenerateWeeks: 4,
