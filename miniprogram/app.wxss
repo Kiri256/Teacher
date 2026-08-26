@@ -1,18 +1,18 @@
 page {
-  --ink: #2a241c;
-  --muted: #7a7166;
-  --line: #e4ddd2;
-  --paper: #f4efe6;
-  --card: #fffdf8;
-  --sage: #3d6b54;
-  --sage-deep: #2c4f3e;
-  --sage-soft: #e5efe8;
-  --clay: #c26b38;
-  --clay-soft: #f6e6d8;
-  --rose: #b14b45;
-  --rose-soft: #f6e2e0;
-  --gold: #b8954a;
-  --shadow: 0 10rpx 28rpx rgba(61, 50, 32, 0.06);
+  --ink: #1c1917;
+  --muted: #6b6358;
+  --line: #f0d9b8;
+  --paper: #fff3d9;
+  --card: #ffffff;
+  --sage: #12b76a;
+  --sage-deep: #08875d;
+  --sage-soft: #d1fae5;
+  --clay: #ff7a1a;
+  --clay-soft: #ffe4c2;
+  --rose: #f43f5e;
+  --rose-soft: #ffe4e8;
+  --gold: #f5b400;
+  --shadow: 0 10rpx 28rpx rgba(18, 183, 106, 0.12);
   font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
   color: var(--ink);
   background: var(--paper);
@@ -114,8 +114,8 @@ view, text, navigator, button, input, textarea, picker {
 }
 
 .chip.plain {
-  background: #f0ebe3;
-  color: var(--muted);
+  background: #fff1c9;
+  color: var(--ink);
 }
 
 .btn {
@@ -141,7 +141,7 @@ view, text, navigator, button, input, textarea, picker {
 }
 
 .btn.plain {
-  background: #f0ebe3;
+  background: #fff1c9;
   color: var(--ink);
 }
 
@@ -174,15 +174,23 @@ view, text, navigator, button, input, textarea, picker {
 
 .input, .textarea {
   width: 100%;
-  background: #f7f3ec;
+  background: #fff8ea;
   border: 1rpx solid var(--line);
   border-radius: 16rpx;
-  padding: 18rpx 20rpx;
   font-size: 28rpx;
 }
 
+.input {
+  height: 88rpx;
+  min-height: 88rpx;
+  line-height: 88rpx;
+  padding: 0 24rpx;
+}
+
 .textarea {
-  min-height: 160rpx;
+  min-height: 200rpx;
+  line-height: 1.6;
+  padding: 20rpx 24rpx;
 }
 
 .stat {
@@ -244,7 +252,7 @@ view, text, navigator, button, input, textarea, picker {
   justify-content: center;
   font-size: 26rpx;
   font-weight: 650;
-  box-shadow: 0 12rpx 28rpx rgba(61, 107, 84, 0.28);
+  box-shadow: 0 12rpx 28rpx rgba(18, 183, 106, 0.36);
 }
 
 .empty-box {

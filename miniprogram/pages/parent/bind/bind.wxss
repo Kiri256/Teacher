@@ -1,7 +1,10 @@
 .code-in {
+  height: 120rpx;
+  min-height: 120rpx;
+  line-height: 120rpx;
+  padding: 0 24rpx;
   text-align: center;
   font-size: 56rpx;
   letter-spacing: 12rpx;
   font-weight: 700;
-  padding: 28rpx;
 }

@@ -1,7 +1,7 @@
 .n-remain {
   font-size: 40rpx;
   font-weight: 700;
-  color: #2c4f3e;
+  color: #08875d;
   margin-top: 8rpx;
 }
 
@@ -11,5 +11,5 @@
   letter-spacing: 12rpx;
   text-align: center;
   padding: 24rpx 0 8rpx;
-  color: #2c4f3e;
+  color: #12b76a;
 }

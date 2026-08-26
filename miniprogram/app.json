@@ -21,10 +21,10 @@
     "pages/parent/mine/mine"
   ],
   "window": {
-    "navigationBarBackgroundColor": "#F4EFE6",
+    "navigationBarBackgroundColor": "#FFF3D9",
     "navigationBarTitleText": "课时簿",
     "navigationBarTextStyle": "black",
-    "backgroundColor": "#F4EFE6",
+    "backgroundColor": "#FFF3D9",
     "backgroundTextStyle": "dark"
   },
   "cloud": true,

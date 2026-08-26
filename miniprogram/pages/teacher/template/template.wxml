@@ -24,7 +24,7 @@
     </view>
     <view class="between field">
       <view class="label">启用</view>
-      <switch checked="{{enabled}}" bindchange="onEnable" color="#3d6b54" />
+      <switch checked="{{enabled}}" bindchange="onEnable" color="#12b76a" />
     </view>
     <button class="btn block" bindtap="save">保存模板</button>
     <button class="btn danger block" wx:if="{{id}}" bindtap="remove">删除模板</button>
