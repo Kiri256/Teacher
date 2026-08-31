@@ -13,3 +13,45 @@
   padding: 24rpx 0 8rpx;
   color: #12b76a;
 }
+
+.score-form {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 18rpx;
+}
+
+.score-chart {
+  width: 100%;
+  height: 300px;
+  margin: 20rpx 0 8rpx;
+}
+
+.chart-hint {
+  font-size: 22rpx;
+  margin-top: 16rpx;
+}
+
+.score-form picker,
+.score-form .score-number { flex: 1; min-width: 0; }
+.score-form picker:first-child { flex: 1.2; }
+
+.score-form .input {
+  min-width: 0;
+  padding-left: 14rpx;
+  padding-right: 14rpx;
+  text-align: center;
+}
+
+.score-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+
+.score-row:last-child { border-bottom: none; }
+.score-date { margin-left: 16rpx; font-size: 22rpx; }
+.score-value { color: var(--sage-deep); font-weight: 700; }
+.score-delta { color: var(--clay); margin-left: 8rpx; }
+.score-delete { color: var(--rose); font-size: 22rpx; margin-left: 14rpx; font-weight: 400; }

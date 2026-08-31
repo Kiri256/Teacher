@@ -7,7 +7,14 @@ async function studentList() {
     teacherId: openid,
     deletedAt: null
   }).orderBy('createdAt', 'desc'));
-  return lib.ok({ students });
+  const packages = await lib.getAll(lib.db.collection('packages').where({ teacherId: openid, deletedAt: null }).orderBy('createdAt', 'desc'));
+  const latestPrice = {};
+  packages.forEach(function (p) {
+    if (latestPrice[p.studentId] == null && Number(p.unitPrice) > 0) latestPrice[p.studentId] = Number(p.unitPrice);
+  });
+  return lib.ok({ students: students.map(function (s) {
+    return Object.assign({}, s, { unitPrice: Number(s.unitPrice) || latestPrice[s._id] || 0 });
+  }) });
 }
 
 async function studentSave(event) {
@@ -15,11 +22,14 @@ async function studentSave(event) {
   await lib.requireTeacher(openid);
   const name = String(event.name || '').trim();
   if (!name) lib.boom(400, '请填写学员姓名');
+  const unitPrice = Number(event.unitPrice || 0);
+  if (!isFinite(unitPrice) || unitPrice < 0) lib.boom(400, '课时单价无效');
   const payload = {
     name,
     grade: String(event.grade || '').trim(),
     subject: String(event.subject || '').trim(),
     parentPhone: String(event.parentPhone || '').trim(),
+    unitPrice,
     active: event.active == null ? true : !!event.active
   };
   if (event.studentId) {
@@ -56,6 +66,8 @@ async function packageCreate(event) {
   if (!(totalCount > 0)) lib.boom(400, '课时次数必须大于 0');
   const remaining = event.remaining == null ? totalCount : Number(event.remaining);
   if (remaining < 0) lib.boom(400, '剩余不能为负');
+  const unitPrice = Number(event.unitPrice || 0);
+  if (!isFinite(unitPrice) || unitPrice < 0) lib.boom(400, '课时单价无效');
   let expireAt = event.expireAt || null;
   if (expireAt && typeof expireAt === 'string') {
     const p = expireAt.split('-');
@@ -66,13 +78,16 @@ async function packageCreate(event) {
     studentId: stu._id,
     totalCount,
     remaining,
-    unitPrice: Number(event.unitPrice || 0),
+    unitPrice,
     expireAt,
     purchasedAt: lib.now(),
     unit: 'count',
     lastLowNotifyAt: null
   }, lib.stamp());
   const add = await lib.db.collection('packages').add({ data: doc });
+  if (doc.unitPrice > 0) {
+    await lib.db.collection('students').doc(stu._id).update({ data: lib.touch({ unitPrice: doc.unitPrice }) });
+  }
   const newRemaining = await lib.recountStudent(stu._id);
   const student = await lib.getStudent(stu._id);
   return lib.ok({
@@ -165,7 +180,7 @@ async function studentUnbind(event) {
 async function studentDetail(event) {
   const openid = lib.getOpenId();
   await lib.requireTeacher(openid);
-  const student = await lib.requireOwnStudent(openid, event.studentId);
+  let student = await lib.requireOwnStudent(openid, event.studentId);
   const packages = await lib.getAll(lib.db.collection('packages').where({
     teacherId: openid,
     studentId: student._id,
@@ -176,7 +191,21 @@ async function studentDetail(event) {
     studentId: student._id,
     deletedAt: null
   }).orderBy('weekday', 'asc'));
-  return lib.ok({ student, packages, templates });
+  if (!(Number(student.unitPrice) > 0)) {
+    const p = packages.find(function (item) { return Number(item.unitPrice) > 0; });
+    if (p) student = Object.assign({}, student, { unitPrice: Number(p.unitPrice) });
+  }
+  let scores = [];
+  try {
+    scores = await lib.getAll(lib.db.collection('scores').where({
+      teacherId: openid,
+      studentId: student._id,
+      deletedAt: null
+    }).orderBy('examAt', 'desc'));
+  } catch (e) {
+    // The collection is optional until the first score is created.
+  }
+  return lib.ok({ student, packages, templates, scores });
 }
 
 async function childHome(event) {

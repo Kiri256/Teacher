@@ -1,5 +1,5 @@
 {
-  "navigationBarTitleText": "ѧԱ",
+  "navigationBarTitleText": "学员",
   "enablePullDownRefresh": true,
   "usingComponents": {
     "tab-bar": "/components/tab-bar/tab-bar"

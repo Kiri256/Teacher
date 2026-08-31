@@ -5,7 +5,7 @@
   bottom: 24rpx;
   z-index: 20;
   background: rgba(255, 255, 255, 0.96);
-  border: 1rpx solid #f0d9b8;
+  border: 1rpx solid #ffd3a8;
   border-radius: 28rpx;
   display: flex;
   padding: 12rpx 8rpx calc(12rpx + env(safe-area-inset-bottom));
@@ -15,7 +15,7 @@
 .item {
   flex: 1;
   text-align: center;
-  color: #8a7a68;
+  color: #6d6a66;
   font-size: 22rpx;
   padding: 8rpx 0;
 }
@@ -29,10 +29,10 @@
 }
 
 .item.on {
-  color: #08875d;
+  color: #067a58;
   font-weight: 700;
 }
 
 .item.on .dot {
-  background: #12b76a;
+  background: #08a66a;
 }

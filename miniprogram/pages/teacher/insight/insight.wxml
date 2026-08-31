@@ -27,6 +27,20 @@
     <view class="list-item between"><text>待补</text><text class="strong">{{data.makeupPending || 0}}</text></view>
   </view>
 
+  <view class="card income-card">
+    <view class="card-title">收入统计</view>
+    <view class="income-stats">
+      <view><view class="income-value">¥{{data.income.day || 0}}</view><view class="muted">今日</view></view>
+      <view><view class="income-value">¥{{data.income.week || 0}}</view><view class="muted">本周</view></view>
+      <view><view class="income-value">¥{{data.income.year || 0}}</view><view class="muted">今年</view></view>
+    </view>
+    <view class="income-table-head"><text>日期</text><text>课次</text><text>收入</text></view>
+    <view class="income-table-row" wx:for="{{data.incomeTable}}" wx:key="date">
+      <text>{{item.date}}</text><text>{{item.lessons}}</text><text>¥{{item.amount}}</text>
+    </view>
+    <view class="muted income-note">按已完成课次及课包单价计算</view>
+  </view>
+
   <view class="card">
     <view class="card-title">预警</view>
     <view class="muted" wx:if="{{!lows.length && !exps.length}}">没有剩余过低或即将到期的课包。</view>

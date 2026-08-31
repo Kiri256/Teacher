@@ -32,6 +32,10 @@
     "read": "doc.teacherId == auth.openid",
     "write": false
   },
+  "scores": {
+    "read": "doc.teacherId == auth.openid",
+    "write": false
+  },
   "leave_requests": {
     "read": "doc.teacherId == auth.openid || doc.applicantOpenId == auth.openid",
     "write": false

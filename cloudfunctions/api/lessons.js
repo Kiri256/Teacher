@@ -184,6 +184,7 @@ async function deductFromPackages(stu, count, lessonId) {
   const available = pkgs.reduce(function (s, p) { return s + (Number(p.remaining) || 0); }, 0);
   if (available < count) lib.boom(409, '剩余课时不足，请先加课包');
   let need = count;
+  let fee = 0;
   const used = [];
   for (let i = 0; i < pkgs.length && need > 0; i++) {
     const p = pkgs[i];
@@ -204,13 +205,14 @@ async function deductFromPackages(stu, count, lessonId) {
       }, lib.stamp())
     });
     p.remaining = after;
+    fee += take * (Number(p.unitPrice) || 0);
     used.push(p._id);
     need = Math.round((need - take) * 10) / 10;
   }
   if (need > 0) lib.boom(409, '剩余课时不足，请先加课包');
   const remaining = await lib.recountStudent(stu._id);
   await lib.notifyRemainingLow(stu, pkgs, used);
-  return { remaining, packageIds: used };
+  return { remaining, packageIds: used, fee: Math.round(fee * 100) / 100 };
 }
 
 async function rollbackLesson(lesson) {
@@ -269,6 +271,7 @@ async function lessonCheckin(event) {
   try {
     const deducted = await deductFromPackages(stu, count, lessonId);
     remaining = deducted.remaining;
+    var fee = deducted.fee;
   } catch (e) {
     await lib.db.collection('lessons').doc(lessonId).update({
       data: lib.touch({ status: lesson.status })
@@ -279,6 +282,7 @@ async function lessonCheckin(event) {
   return lib.ok({
     lesson: updated,
     remaining,
+    fee: fee || 0,
     studentId: stu._id,
     studentName: stu.name
   });

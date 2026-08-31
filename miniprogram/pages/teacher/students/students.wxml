@@ -19,7 +19,7 @@
     <view class="between">
       <view>
         <view class="strong" style="font-size: 34rpx;">{{item.name}}</view>
-        <view class="muted">{{item.grade || ''}} {{item.subject || '未填科目'}}</view>
+        <view class="muted">{{item.grade || ''}} {{item.subject || '未填科目'}} · ¥{{item.unitPrice || 0}}/次</view>
       </view>
       <view style="text-align: right;">
         <view class="n-remain {{item.remaining <= 2 ? 'low' : ''}}">{{item.remaining || 0}}</view>

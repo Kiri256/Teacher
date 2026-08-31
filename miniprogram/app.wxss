@@ -1,17 +1,17 @@
 page {
   --ink: #1c1917;
   --muted: #6b6358;
-  --line: #f0d9b8;
-  --paper: #fff3d9;
+  --line: #ffd3a8;
+  --paper: #fffaf4;
   --card: #ffffff;
-  --sage: #12b76a;
-  --sage-deep: #08875d;
-  --sage-soft: #d1fae5;
-  --clay: #ff7a1a;
-  --clay-soft: #ffe4c2;
+  --sage: #08a66a;
+  --sage-deep: #067a58;
+  --sage-soft: #d5f8e7;
+  --clay: #f26522;
+  --clay-soft: #ffe2c7;
   --rose: #f43f5e;
   --rose-soft: #ffe4e8;
-  --gold: #f5b400;
+  --gold: #f0a800;
   --shadow: 0 10rpx 28rpx rgba(18, 183, 106, 0.12);
   font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
   color: var(--ink);
@@ -27,7 +27,7 @@ view, text, navigator, button, input, textarea, picker {
 
 .page {
   min-height: 100vh;
-  padding: 24rpx 28rpx 160rpx;
+  padding: 24rpx 22rpx 160rpx;
 }
 
 .hero {
@@ -46,6 +46,7 @@ view, text, navigator, button, input, textarea, picker {
   font-weight: 700;
   letter-spacing: 1rpx;
   margin-top: 8rpx;
+  color: #153b56;
 }
 
 .sub {
@@ -58,7 +59,7 @@ view, text, navigator, button, input, textarea, picker {
   background: var(--card);
   border: 1rpx solid var(--line);
   border-radius: 24rpx;
-  padding: 28rpx;
+  padding: 26rpx;
   box-shadow: var(--shadow);
   margin-bottom: 20rpx;
 }
@@ -177,7 +178,7 @@ view, text, navigator, button, input, textarea, picker {
   background: #fff8ea;
   border: 1rpx solid var(--line);
   border-radius: 16rpx;
-  font-size: 28rpx;
+  font-size: 30rpx;
 }
 
 .input {
@@ -185,12 +186,15 @@ view, text, navigator, button, input, textarea, picker {
   min-height: 88rpx;
   line-height: 88rpx;
   padding: 0 24rpx;
+  white-space: nowrap;
+  overflow-x: auto;
 }
 
 .textarea {
   min-height: 200rpx;
   line-height: 1.6;
   padding: 20rpx 24rpx;
+  white-space: normal;
 }
 
 .stat {

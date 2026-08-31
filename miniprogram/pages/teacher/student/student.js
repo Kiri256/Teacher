@@ -11,12 +11,18 @@ Page({
     grade: '',
     subject: '',
     parentPhone: '',
+    unitPrice: '',
     remaining: 0,
     packages: [],
     templates: [],
     parentOpenIds: [],
     bindCode: '',
-    bindExpire: ''
+    bindExpire: '',
+    scores: [],
+    scoreTypes: ['期中考', '期末考', '月考', '其他'],
+    scoreType: '期中考',
+    scoreValue: '',
+    scoreDate: ''
   },
 
   onLoad: function (q) {
@@ -46,6 +52,7 @@ Page({
         grade: hit.grade,
         subject: hit.subject,
         parentPhone: hit.parentPhone,
+        unitPrice: hit.unitPrice || '',
         remaining: hit.remaining,
         parentOpenIds: hit.parentOpenIds || []
       });
@@ -57,6 +64,7 @@ Page({
         grade: stu.grade || '',
         subject: stu.subject || '',
         parentPhone: stu.parentPhone || '',
+        unitPrice: stu.unitPrice || '',
         remaining: stu.remaining || 0,
         parentOpenIds: stu.parentOpenIds || [],
         packages: (data.packages || []).map(function (p) {
@@ -64,9 +72,101 @@ Page({
         }),
         templates: (data.templates || []).map(function (t) {
           return Object.assign({}, t, { wd: WD[t.weekday] || t.weekday });
+        }),
+        scores: (data.scores || []).map(function (s, index, all) {
+          const older = all[index + 1];
+          const delta = older ? Number(s.score) - Number(older.score) : null;
+          return Object.assign({}, s, {
+            examText: date.formatYmd(s.examAt),
+            deltaText: delta == null ? '' : (delta > 0 ? '+' : '') + delta
+          });
         })
-      });
+      }, function () { self.drawScoreChart(); });
     }).catch(api.toast);
+  },
+
+  drawScoreChart: function () {
+    const scores = (this.data.scores || []).slice().sort(function (a, b) { return (a.examAt || 0) - (b.examAt || 0); });
+    if (scores.length < 2) return;
+    const ctx = wx.createCanvasContext('scoreChart', this);
+    const width = 650;
+    const height = 300;
+    const left = 54;
+    const right = 20;
+    const top = 28;
+    const bottom = 48;
+    const chartW = width - left - right;
+    const chartH = height - top - bottom;
+    const max = Math.max(100, Math.ceil(Math.max.apply(null, scores.map(function (s) { return Number(s.score) || 0; })) / 10) * 10);
+    const min = 0;
+    const x = function (i) { return scores.length === 1 ? left : left + chartW * i / (scores.length - 1); };
+    const y = function (value) { return top + chartH - (Number(value) - min) / (max - min) * chartH; };
+
+    ctx.setStrokeStyle('#ffe1c2');
+    ctx.setLineWidth(1);
+    for (let tick = 0; tick <= 4; tick++) {
+      const gy = top + chartH * tick / 4;
+      ctx.beginPath();
+      ctx.moveTo(left, gy);
+      ctx.lineTo(width - right, gy);
+      ctx.stroke();
+      ctx.setFillStyle('#8b8178');
+      ctx.setFontSize(20);
+      ctx.fillText(String(Math.round(max - max * tick / 4)), 8, gy + 7);
+    }
+
+    ctx.setStrokeStyle('#08a66a');
+    ctx.setLineWidth(4);
+    ctx.beginPath();
+    scores.forEach(function (item, index) {
+      const px = x(index);
+      const py = y(item.score);
+      if (index === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+
+    scores.forEach(function (item, index) {
+      const px = x(index);
+      const py = y(item.score);
+      ctx.setFillStyle('#f26522');
+      ctx.beginPath();
+      ctx.arc(px, py, 7, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.setFillStyle('#153b56');
+      ctx.setFontSize(22);
+      ctx.setTextAlign('center');
+      ctx.fillText(String(item.score), px, py - 14);
+      ctx.setFillStyle('#8b8178');
+      ctx.setFontSize(18);
+      ctx.fillText(String(item.examText || '').slice(5), px, height - 14);
+    });
+    ctx.draw();
+  },
+
+  onScoreType: function (e) { this.setData({ scoreType: this.data.scoreTypes[Number(e.detail.value)] || '其他' }); },
+  onScoreValue: function (e) { this.setData({ scoreValue: e.detail.value }); },
+  onScoreDate: function (e) { this.setData({ scoreDate: e.detail.value }); },
+  saveScore: function () {
+    const score = Number(this.data.scoreValue);
+    if (!(score >= 0 && score <= 150)) {
+      wx.showToast({ title: '请输入 0-150 分', icon: 'none' });
+      return;
+    }
+    const self = this;
+    api.loadingCall('scoreSave', {
+      studentId: this.data.id,
+      examType: this.data.scoreType,
+      score,
+      examAt: this.data.scoreDate ? date.parseHmToTs(this.data.scoreDate, '12:00') : Date.now()
+    }).then(function () {
+      self.setData({ scoreValue: '', scoreDate: '' });
+      self.load();
+      wx.showToast({ title: '成绩已保存', icon: 'success' });
+    });
+  },
+  removeScore: function (e) {
+    const self = this;
+    api.loadingCall('scoreRemove', { scoreId: e.currentTarget.dataset.id }).then(function () { self.load(); });
   },
 
   save: function () {
@@ -76,7 +176,8 @@ Page({
       name: this.data.name,
       grade: this.data.grade,
       subject: this.data.subject,
-      parentPhone: this.data.parentPhone
+      parentPhone: this.data.parentPhone,
+      unitPrice: Number(this.data.unitPrice || 0)
     }, '保存中').then(function (data) {
       cache.markDirty('students');
       cache.invalidate(['teacher:students']);

@@ -15,13 +15,14 @@
 ## 集合
 
 - `users`：openid、roles 数组（`teacher` / `parent` 可兼）、nickname、subscribe
-- `students`：姓名、年级、科目、parentPhone、parentOpenIds、remaining（冗余当前剩余）、预留 coTeacherIds
+- `students`：姓名、年级、科目、parentPhone、unitPrice（默认课时单价）、parentOpenIds、remaining（冗余当前剩余）、预留 coTeacherIds
 - `packages`：totalCount、remaining、unit 固定 `count`、unitPrice、expireAt
 - `lessons`：status = pending / done / leave / cancelled / makeup_pending；templateId、makeupOfLessonId
 - `schedule_templates`：weekday 1–7（周一到周日）、time、durationMin、consumeCount、enabled
 - `consume_logs`：type = deduct / rollback
 - `bind_codes`：6 位、24 小时
 - `feedbacks`：content / homework / nextPlan，独立表
+- `scores`：studentId / examType / score / examAt，学生考试成绩记录
 - `leave_requests`：pending / approved / rejected
 
 ## 云函数返回

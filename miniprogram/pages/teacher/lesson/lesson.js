@@ -58,7 +58,7 @@ Page({
     api.loadingCall('lessonCheckin', { lessonId: this.data.id, note: this.data.note }, '打卡中').then(function (data) {
       self.dirty();
       self.setData({ lesson: data.lesson });
-      wx.showToast({ title: '已打卡 剩' + data.remaining, icon: 'none' });
+      wx.showToast({ title: '已打卡，费用 ¥' + (data.fee || 0), icon: 'none' });
     });
   },
   leave: function () {

@@ -8,6 +8,7 @@
 
 ## packages
 - teacherId + studentId + deletedAt
+- teacherId + deletedAt + createdAt
 - studentId + deletedAt + expireAt + createdAt
 
 ## lessons
@@ -32,6 +33,9 @@
 - teacherId + deletedAt + createdAt
 - studentId + deletedAt + createdAt
 - lessonId + deletedAt
+
+## scores
+- teacherId + studentId + deletedAt + examAt
 
 ## leave_requests
 - teacherId + status + createdAt

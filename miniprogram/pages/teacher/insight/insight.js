@@ -2,7 +2,7 @@ const api = require('../../../utils/api');
 const cache = require('../../../utils/cache');
 
 Page({
-  data: { data: {}, lows: [], exps: [] },
+  data: { data: { income: {}, incomeTable: [] }, lows: [], exps: [] },
   onShow: function () {
     const cached = cache.get('teacher:insight');
     if (cached) this.apply(cached);
@@ -12,6 +12,7 @@ Page({
     this.load().then(function () { wx.stopPullDownRefresh(); });
   },
   apply: function (data) {
+    data = Object.assign({ income: {}, incomeTable: [] }, data || {});
     const w = data.warnings || {};
     this.setData({ data: data, lows: w.lowRemaining || [], exps: w.expiring || [] });
   },

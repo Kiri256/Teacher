@@ -16,6 +16,10 @@
       <view class="label">家长电话</view>
       <input class="input" value="{{parentPhone}}" bindinput="set" data-k="parentPhone" placeholder="选填" />
     </view>
+    <view class="field">
+      <view class="label">课时单价（元/次）</view>
+      <input class="input" type="digit" value="{{unitPrice}}" bindinput="set" data-k="unitPrice" placeholder="如 200" />
+    </view>
     <button class="btn block" bindtap="save">保存</button>
   </view>
 
@@ -32,7 +36,7 @@
         <view class="between">
           <view>
             <view>买 {{item.totalCount}} · 剩 {{item.remaining}}</view>
-            <view class="muted">{{item.expireAt ? '到期 ' + item.expireText : '长期有效'}} · {{item.unitPrice ? '?' + item.unitPrice : '未填单价'}}</view>
+            <view class="muted">{{item.expireAt ? '到期 ' + item.expireText : '长期有效'}} · {{item.unitPrice ? '¥' + item.unitPrice : '未填单价'}}</view>
           </view>
         </view>
       </view>
@@ -70,6 +74,27 @@
         </view>
       </view>
       <button class="btn ghost block" bindtap="generate">生成 4 周课表</button>
+    </view>
+
+    <view class="card score-card">
+      <view class="card-title">成绩波动</view>
+      <canvas wx:if="{{scores.length > 1}}" canvas-id="scoreChart" class="score-chart" width="650" height="300"></canvas>
+      <view class="muted chart-hint" wx:if="{{scores.length === 1}}">再记录一次成绩后显示趋势图</view>
+      <view class="score-form">
+        <picker mode="selector" range="{{scoreTypes}}" bindchange="onScoreType">
+          <view class="input">{{scoreType}}</view>
+        </picker>
+        <input class="input score-number" type="digit" value="{{scoreValue}}" bindinput="onScoreValue" placeholder="分数" />
+        <picker mode="date" value="{{scoreDate}}" bindchange="onScoreDate">
+          <view class="input">{{scoreDate || '考试日期'}}</view>
+        </picker>
+      </view>
+      <button class="btn block" bindtap="saveScore">记录成绩</button>
+      <view class="score-row" wx:for="{{scores}}" wx:key="_id">
+        <view><text class="strong">{{item.examType}}</text><text class="muted score-date">{{item.examText}}</text></view>
+        <view class="score-value">{{item.score}} 分 <text class="score-delta">{{item.deltaText}}</text><text class="score-delete" data-id="{{item._id}}" bindtap="removeScore">删除</text></view>
+      </view>
+      <view class="muted" wx:if="{{!scores.length}}">还没有成绩记录</view>
     </view>
 
     <button class="btn danger block" bindtap="remove">删除学员</button>

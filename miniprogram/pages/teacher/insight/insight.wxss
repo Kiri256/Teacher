@@ -1,0 +1,42 @@
+.income-stats {
+  display: flex;
+  margin: 18rpx 0 24rpx;
+  text-align: center;
+}
+
+.income-stats > view { flex: 1; }
+
+.income-value {
+  color: var(--clay);
+  font-size: 34rpx;
+  font-weight: 700;
+}
+
+.income-table-head,
+.income-table-row {
+  display: flex;
+  align-items: center;
+  padding: 14rpx 0;
+}
+
+.income-table-head text:first-child,
+.income-table-row text:first-child { flex: 1.5; }
+.income-table-head text:nth-child(2),
+.income-table-row text:nth-child(2) { flex: 0.7; }
+.income-table-head text:last-child,
+.income-table-row text:last-child { flex: 1; }
+
+.income-table-head {
+  color: var(--muted);
+  border-bottom: 1rpx solid var(--line);
+  font-size: 23rpx;
+}
+
+.income-table-row {
+  border-bottom: 1rpx solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+
+.income-table-row text:last-child,
+.income-table-head text:last-child { text-align: right; }
+.income-note { font-size: 22rpx; margin-top: 16rpx; }

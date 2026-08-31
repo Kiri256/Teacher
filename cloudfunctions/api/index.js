@@ -6,6 +6,7 @@ const leave = require('./leave');
 const feedback = require('./feedback');
 const insight = require('./insight');
 const excel = require('./excel');
+const scores = require('./scores');
 
 const actions = {
   login: auth.login,
@@ -22,6 +23,9 @@ const actions = {
   studentBind: students.studentBind,
   studentUnbind: students.studentUnbind,
   studentDetail: students.studentDetail,
+  scoreList: scores.scoreList,
+  scoreSave: scores.scoreSave,
+  scoreRemove: scores.scoreRemove,
   childHome: students.childHome,
   childList: students.childList,
 
